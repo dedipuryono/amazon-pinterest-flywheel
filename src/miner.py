@@ -6,7 +6,6 @@ import random
 import urllib.parse
 from datetime import datetime, timezone
 import requests
-from bs4 import BeautifulSoup
 
 CONFIG_PATH = "config/settings.json"
 STATE_PATH = "data/state.json"
@@ -51,7 +50,7 @@ def save_json(path: str, data: dict) -> None:
 def get_headers() -> dict:
     return {
         "User-Agent": random.choice(USER_AGENTS),
-        "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+        "Accept": "application/json,text/html;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.9",
     }
 
@@ -62,7 +61,7 @@ def slugify(text: str) -> str:
 
 
 def fetch_amazon_suggestions(seed: str) -> list[str]:
-    """Menarik kata kunci populer langsung dari Amazon Search Autocomplete."""
+    """Menarik kata kunci populer dari Amazon Search Autocomplete."""
     url = "https://completion.amazon.com/api/2017/suggestions"
     params = {
         "mid": "ATVPDKIKX0DER",
@@ -85,39 +84,63 @@ def fetch_amazon_suggestions(seed: str) -> list[str]:
 
 
 def clean_product_title(raw_title: str) -> str:
-    """Membersihkan embel-embel Amazon dan memastikan tidak ada angka harga."""
+    """Membersihkan awalan/akhiran Amazon dan menghapus nominal harga statis."""
     title = re.sub(r"^Amazon\.com\s*:\s*", "", raw_title, flags=re.IGNORECASE)
     title = re.sub(r"\s*[-|:]\s*Amazon\.com.*$", "", title, flags=re.IGNORECASE)
+    title = re.sub(r"\s*:\s*(?:Home & Kitchen|Office Products|Electronics|Industrial & Scientific|Tools & Home Improvement).*$", "", title, flags=re.IGNORECASE)
     title = re.sub(r"\$\s?\d+(?:[.,]\d+)?", "", title)
-    title = re.sub(r"\s+", " ", title).strip()
+    title = re.sub(r"\s+", " ", title).strip(" -:|")
     return title[:95] if len(title) > 95 else title
 
 
-def discover_asins_for_keyword(keyword: str, used_asins: set, target_count: int = 5) -> list[dict]:
-    """Mengekstrak kode ASIN 10 karakter melalui indeks pencarian publik tanpa scraping amazon.com."""
-    query = f'site:amazon.com/dp/ "{keyword}"'
-    search_url = "https://html.duckduckgo.com/html/"
+def clean_snippet_text(raw_snippet: str, keyword: str) -> str:
+    """Membersihkan deskripsi cuplikan Google agar bebas angka harga dan rapi."""
+    text = raw_snippet.replace("\n", " ").replace("\r", " ")
+    text = re.sub(r"\$\s?\d+(?:[.,]\d+)?", "", text)
+    text = re.sub(r"\b\d+(?:\.\d+)?\s*out of\s*5\s*stars\b", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) < 35:
+        return f"Selected for {keyword} setups based on practical build quality and everyday usability."
+    return (text[:155] + "...") if len(text) > 155 else text
+
+
+def discover_asins_via_google_cse(
+    keyword: str,
+    used_asins: set,
+    api_key: str,
+    cx: str,
+    target_count: int = 5,
+) -> tuple[list[dict], bool]:
+    """
+    Mengekstrak kode ASIN 10 karakter melalui Google Custom Search JSON API.
+    Mengembalikan tuple: (daftar_produk, lanjutkan_eksekusi_batch).
+    """
+    endpoint = "https://www.googleapis.com/customsearch/v1"
+    params = {
+        "key": api_key,
+        "cx": cx,
+        "q": f"site:amazon.com/dp/ {keyword}",
+        "num": 10,
+        "gl": "us",
+        "hl": "en",
+    }
+
     products = []
     seen_in_batch = set()
 
     try:
-        resp = requests.post(
-            search_url,
-            data={"q": query},
-            headers=get_headers(),
-            timeout=20,
-        )
+        resp = requests.get(endpoint, params=params, timeout=20)
+        if resp.status_code in (403, 429):
+            print(f"[ERROR] Google CSE API dibatasi atau kuota harian habis (HTTP {resp.status_code}): {resp.text[:200]}")
+            return [], False
+
         resp.raise_for_status()
-        soup = BeautifulSoup(resp.text, "html.parser")
+        data = resp.json()
+        items = data.get("items", [])
 
-        for result in soup.select(".result"):
-            link_tag = result.select_one("a.result__a")
-            snippet_tag = result.select_one(".result__snippet")
-            if not link_tag:
-                continue
-
-            href = urllib.parse.unquote(link_tag.get("href", ""))
-            asin_match = re.search(r"/dp/([A-Z0-9]{10})(?:[/?&#]|$)", href)
+        for item in items:
+            link = urllib.parse.unquote(item.get("link", ""))
+            asin_match = re.search(r"/dp/([A-Z0-9]{10})(?:[/?&#]|$)", link)
             if not asin_match:
                 continue
 
@@ -125,17 +148,13 @@ def discover_asins_for_keyword(keyword: str, used_asins: set, target_count: int 
             if asin in used_asins or asin in seen_in_batch:
                 continue
 
-            title = clean_product_title(link_tag.get_text(" ", strip=True))
+            raw_title = item.get("title", "")
+            title = clean_product_title(raw_title)
             if len(title) < 12:
                 continue
 
-            raw_snippet = snippet_tag.get_text(" ", strip=True) if snippet_tag else ""
-            clean_snippet = re.sub(r"\$\s?\d+(?:[.,]\d+)?", "", raw_snippet).strip()
-            highlight = (
-                clean_snippet[:150] + "..."
-                if len(clean_snippet) > 150
-                else (clean_snippet or f"Selected for {keyword} setups based on build quality and everyday usability.")
-            )
+            raw_snippet = item.get("snippet", "")
+            highlight = clean_snippet_text(raw_snippet, keyword)
 
             seen_in_batch.add(asin)
             products.append({
@@ -148,10 +167,11 @@ def discover_asins_for_keyword(keyword: str, used_asins: set, target_count: int 
             if len(products) >= target_count:
                 break
 
-    except Exception as exc:
-        print(f"[WARN] Pencarian indeks untuk '{keyword}' terkendala: {exc}")
+        return products, True
 
-    return products
+    except Exception as exc:
+        print(f"[WARN] Permintaan Google CSE untuk '{keyword}' gagal: {exc}")
+        return [], True
 
 
 def build_hook_title(keyword: str, count: int) -> str:
@@ -166,6 +186,13 @@ def build_hook_title(keyword: str, count: int) -> str:
 
 
 def run_miner() -> None:
+    api_key = os.getenv("GOOGLE_CSE_API_KEY", "").strip()
+    cx = os.getenv("GOOGLE_CSE_CX", "").strip()
+
+    if not api_key or not cx:
+        print("[ERROR] Secret GOOGLE_CSE_API_KEY atau GOOGLE_CSE_CX belum diatur di GitHub Secrets.")
+        return
+
     config = load_json(CONFIG_PATH, {})
     state = load_json(STATE_PATH, {
         "processed_keywords": [],
@@ -178,7 +205,7 @@ def run_miner() -> None:
     batch_size = int(os.getenv("BATCH_SIZE", "8"))
     override_niche = os.getenv("OVERRIDE_NICHE", "").strip()
     products_per_bridge = int(config.get("products_per_bridge", 5))
-    delay_cfg = config.get("request_delay_seconds", {"min": 3.5, "max": 7.5})
+    delay_cfg = config.get("request_delay_seconds", {"min": 1.5, "max": 3.5})
 
     seeds = [override_niche] if override_niche else config.get("seed_niches", [])
     if not seeds:
@@ -188,37 +215,45 @@ def run_miner() -> None:
     processed_set = set(state.get("processed_keywords", []))
     used_asins_set = set(state.get("used_asins", []))
 
-    # Kumpulkan kandidat kata kunci dari Amazon Autocomplete
+    # 1. Kumpulkan kandidat kata kunci dari Amazon Autocomplete
     candidate_keywords = []
-    random.shuffle(seeds)
+    shuffled_seeds = list(seeds)
+    random.shuffle(shuffled_seeds)
 
-    for seed in seeds[:3]:
+    for seed in shuffled_seeds[:4]:
         prefix = f"{random.choice(INTENT_PREFIXES)}{seed}".strip()
         suggestions = fetch_amazon_suggestions(prefix)
         for kw in suggestions:
             if kw not in processed_set and kw not in candidate_keywords:
                 candidate_keywords.append(kw)
-        time.sleep(random.uniform(delay_cfg["min"], delay_cfg["max"]))
+        time.sleep(random.uniform(1.0, 2.5))
 
-    if not candidate_keywords:
-        candidate_keywords = [s for s in seeds if s not in processed_set]
+    # Sertakan seed dasar sebagai cadangan jika saran autocomplete sudah terpakai semua
+    for seed in shuffled_seeds:
+        if seed.lower() not in processed_set and seed.lower() not in candidate_keywords:
+            candidate_keywords.append(seed.lower())
 
     created_count = 0
     for keyword in candidate_keywords:
         if created_count >= batch_size:
             break
 
-        print(f"[INFO] Memproses kata kunci: {keyword}")
-        products = discover_asins_for_keyword(
+        print(f"[INFO] Mencari ASIN via Google CSE untuk: '{keyword}'")
+        products, can_continue = discover_asins_via_google_cse(
             keyword=keyword,
             used_asins=used_asins_set,
+            api_key=api_key,
+            cx=cx,
             target_count=products_per_bridge,
         )
 
-        # Tandai keyword agar tidak diulang terus-menerus
+        if not can_continue:
+            print("[STOP] Eksekusi dihentikan sementara karena batas API Google CSE.")
+            break
+
         processed_set.add(keyword)
 
-        # Minimal 3 produk valid agar halaman bridge layak lolos review Amazon
+        # Minimal 3 produk valid agar halaman bridge layak lolos peninjauan Amazon
         if len(products) >= 3:
             slug = f"{slugify(keyword)}-{int(time.time()) % 10000}"
             cluster = {
@@ -235,11 +270,11 @@ def run_miner() -> None:
                 used_asins_set.add(p["asin"])
 
             created_count += 1
-            print(f"[OK] Klaster '{slug}' berhasil dibuat dengan {len(products)} produk ASIN.")
+            print(f"[OK] Klaster '{slug}' berhasil dibuat ({len(products)} ASIN valid).")
         else:
-            print(f"[SKIP] Produk valid ditemukan ({len(products)}) kurang dari batas minimal 3.")
+            print(f"[SKIP] ASIN valid ditemukan ({len(products)}) kurang dari batas minimal 3.")
 
-        time.sleep(random.uniform(delay_cfg["min"], delay_cfg["max"]))
+        time.sleep(random.uniform(delay_cfg.get("min", 1.5), delay_cfg.get("max", 3.5)))
 
     state["processed_keywords"] = list(processed_set)
     state["used_asins"] = list(used_asins_set)
@@ -249,4 +284,3 @@ def run_miner() -> None:
 
 if __name__ == "__main__":
     run_miner()
-
