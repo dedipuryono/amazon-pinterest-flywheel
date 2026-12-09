@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 import json
 import time
 import random
@@ -103,6 +104,27 @@ def clean_snippet_text(raw_snippet: str, keyword: str) -> str:
     return (text[:155] + "...") if len(text) > 155 else text
 
 
+def execute_cse_request(query_str: str, api_key: str, cx: str) -> tuple[list[dict], bool]:
+    endpoint = "https://www.googleapis.com/customsearch/v1"
+    params = {
+        "key": api_key,
+        "cx": cx,
+        "q": query_str,
+        "num": 10,
+        "gl": "us",
+        "hl": "en",
+    }
+    resp = requests.get(endpoint, params=params, timeout=20)
+    if resp.status_code != 200:
+        print(f"[ERROR] Google CSE HTTP {resp.status_code}: {resp.text[:350]}")
+        return [], False
+
+    data = resp.json()
+    items = data.get("items", [])
+    print(f"[DEBUG] Kueri '{query_str}' -> {len(items)} hasil mentah")
+    return items, True
+
+
 def query_google_cse(
     search_term: str,
     used_asins: set,
@@ -111,53 +133,50 @@ def query_google_cse(
     max_items: int = 5,
 ) -> tuple[list[dict], bool]:
     """Mengambil produk ber-ASIN valid melalui Google Custom Search JSON API."""
-    endpoint = "https://www.googleapis.com/customsearch/v1"
-    params = {
-        "key": api_key,
-        "cx": cx,
-        "q": f'site:amazon.com "/dp/" {search_term}',
-        "num": 10,
-        "gl": "us",
-        "hl": "en",
-    }
-
     found = []
     seen_local = set()
 
+    queries = [
+        f"site:amazon.com inurl:dp {search_term}",
+        f"site:amazon.com {search_term}",
+    ]
+
     try:
-        resp = requests.get(endpoint, params=params, timeout=20)
-        if resp.status_code != 200:
-            print(f"[ERROR] Google CSE HTTP {resp.status_code}: {resp.text[:300]}")
-            return [], False
-
-        data = resp.json()
-        items = data.get("items", [])
-        print(f"[DEBUG] Google CSE mengembalikan {len(items)} hasil mentah untuk '{search_term}'")
-
-        for item in items:
-            link = urllib.parse.unquote(item.get("link", ""))
-            asin_match = re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?&#]|$)", link)
-            if not asin_match:
-                continue
-
-            asin = asin_match.group(1)
-            if asin in used_asins or asin in seen_local:
-                continue
-
-            title = clean_product_title(item.get("title", ""))
-            if len(title) < 10:
-                continue
-
-            highlight = clean_snippet_text(item.get("snippet", ""), search_term)
-            seen_local.add(asin)
-            found.append({
-                "asin": asin,
-                "title": title,
-                "badge": BADGE_LABELS[len(found) % len(BADGE_LABELS)],
-                "highlight": highlight,
-            })
-
+        for q_str in queries:
             if len(found) >= max_items:
+                break
+
+            items, ok = execute_cse_request(q_str, api_key, cx)
+            if not ok:
+                return [], False
+
+            for item in items:
+                link = urllib.parse.unquote(item.get("link", ""))
+                asin_match = re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?&#]|$)", link)
+                if not asin_match:
+                    continue
+
+                asin = asin_match.group(1)
+                if asin in used_asins or asin in seen_local:
+                    continue
+
+                title = clean_product_title(item.get("title", ""))
+                if len(title) < 10:
+                    continue
+
+                highlight = clean_snippet_text(item.get("snippet", ""), search_term)
+                seen_local.add(asin)
+                found.append({
+                    "asin": asin,
+                    "title": title,
+                    "badge": BADGE_LABELS[len(found) % len(BADGE_LABELS)],
+                    "highlight": highlight,
+                })
+
+                if len(found) >= max_items:
+                    break
+
+            if found:
                 break
 
         return found, True
@@ -183,8 +202,8 @@ def run_miner() -> None:
     cx = os.getenv("GOOGLE_CSE_CX", "").strip()
 
     if not api_key or not cx:
-        print("[ERROR] GOOGLE_CSE_API_KEY atau GOOGLE_CSE_CX kosong di GitHub Secrets.")
-        return
+        print("[ERROR] GOOGLE_CSE_API_KEY atau GOOGLE_CSE_CX kosong! Periksa GitHub Secrets dan daily_run.yml.")
+        sys.exit(1)
 
     config = load_json(CONFIG_PATH, {})
     state = load_json(STATE_PATH, {
@@ -196,7 +215,6 @@ def run_miner() -> None:
     state.setdefault("queued_clusters", [])
     state.setdefault("published_items", [])
 
-    # Jika belum ada konten terbit sama sekali, reset kata kunci gagal dari percobaan lama
     if not state["published_items"] and not state["queued_clusters"]:
         state["processed_keywords"] = []
 
@@ -207,7 +225,7 @@ def run_miner() -> None:
     seeds = [override_niche] if override_niche else config.get("seed_niches", [])
     if not seeds:
         print("[ERROR] Tidak ada seed_niches di config/settings.json.")
-        return
+        sys.exit(1)
 
     processed_set = set(state.get("processed_keywords", []))
     used_asins_set = set(state.get("used_asins", []))
@@ -220,7 +238,6 @@ def run_miner() -> None:
         if created_count >= batch_size:
             break
 
-        # Kumpulkan kata kunci turunan untuk seed ini
         prefix = f"{random.choice(INTENT_PREFIXES)}{seed}".strip()
         suggestions = fetch_amazon_suggestions(prefix)
         search_pool = [seed.lower()] + [s for s in suggestions if s not in processed_set][:3]
@@ -243,7 +260,7 @@ def run_miner() -> None:
 
             if not can_continue:
                 save_json(STATE_PATH, state)
-                return
+                sys.exit(1)
 
             for prod in batch_items:
                 prod["badge"] = BADGE_LABELS[len(collected_products) % len(BADGE_LABELS)]
