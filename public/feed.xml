@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:media="http://search.yahoo.com/mrss/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Smart Desk &amp; Home Find</title>
+    <link>https://amazon-pinterest-flywheel.pages.dev</link>
+    <description>Curated product comparison guides and setup ideas from Smart Desk &amp; Home Find.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 09 Dec 2026 07:49:20 +0000</lastBuildDate>
+    <atom:link href="https://amazon-pinterest-flywheel.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+
+  </channel>
+</rss>

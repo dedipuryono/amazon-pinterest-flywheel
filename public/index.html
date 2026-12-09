@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Desk &amp; Home Find — Curated Product Comparisons & Buying Guides</title>
+  <meta name="description" content="Practical side-by-side product comparisons and curated setup guides for home, office, and everyday essentials." />
+  <link rel="alternate" type="application/rss+xml" title="Smart Desk &amp; Home Find RSS Feed" href="feed.xml" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .disclosure {
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 10px 16px;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #475569;
+      max-width: 620px;
+      margin: 0 auto 22px auto;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 460px;
+      padding: 12px 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 1060px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .guide-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .guide-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .guide-card h2 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .guide-card h2 a {
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .guide-card p {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+
+    .read-link {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #b45309;
+      text-decoration: none;
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #475569;
+      margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+  <div class="disclosure">
+    <strong>Affiliate Disclosure:</strong> As an Amazon Associate, we earn from qualifying purchases at no extra cost to you. (#ad)
+  </div>
+
+  <header>
+    <h1>Smart Desk &amp; Home Find</h1>
+    <p>Curated side-by-side product comparisons, practical setup ideas, and organized buying guides.</p>
+    <input type="text" id="searchInput" class="search-input" placeholder="Filter guides by topic (e.g., desk, espresso, kitchen)..." />
+  </header>
+
+  <main>
+    <div class="grid" id="guideGrid">
+      
+    </div>
+  </main>
+
+  <footer>
+    <p>As an Amazon Associate I earn from qualifying purchases. © 2026 Smart Desk &amp; Home Find.</p>
+  </footer>
+
+  <script>
+    const input = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.guide-card');
+    input.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.getAttribute('data-title');
+        card.style.display = text.includes(term) ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
