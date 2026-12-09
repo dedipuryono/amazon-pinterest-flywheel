@@ -1,27 +1,39 @@
 {
   "processed_keywords": [
     "small kitchen organization pantry storage",
-    "minimalist espresso coffee bar setup",
-    "ergonomic under desk footrest lumbar support"
+    "ergonomic under desk footrest lumbar support",
+    "minimalist espresso coffee bar setup"
   ],
   "used_asins": [
-    "B0HF12FG9W",
-    "B0HS9H72TH",
-    "B0H9J4YNZ3",
-    "B0HTHY6G5P",
-    "B0H6SD9317",
-    "B0FFMGN5V4",
-    "B0FP1CYWZP",
-    "B0GRTYK8R6",
-    "B0HPSDXVMT",
-    "B0HMZSKQRX",
-    "B0DSL9HW3Y",
+    "B0HTJ98221",
     "B0HTQ4FHKN",
+    "B0FQ9W7DZ6",
+    "B0DSL9HW3Y",
+    "B0H6SD9317",
+    "B09QKW7V55",
+    "B0HTQ35L8N",
     "B0GQYW7TW1",
-    "B0HJH12DGY",
-    "B09QKW7V55"
+    "B0HMZSKQRX",
+    "B0GRTYK8R6",
+    "B0HS9H72TH",
+    "B0FP1CYWZP",
+    "B0H9J4YNZ3",
+    "B0FFMGN5V4",
+    "B0HPSDXVMT",
+    "B0F2XXFMFB",
+    "B088H3V9WD",
+    "B0HF12FG9W",
+    "B0HTHY6G5P",
+    "B0HJH12DGY"
   ],
   "published_items": [
+    {
+      "slug": "small-kitchen-organization-pantry-storage-4060",
+      "keyword": "small kitchen organization pantry storage",
+      "hook_title": "Top 5 Small Kitchen Organization Pantry Storage Picks for a Cleaner Setup",
+      "product_count": 5,
+      "published_at": "2026-12-09T13:47:41.332912+00:00"
+    },
     {
       "slug": "small-kitchen-organization-pantry-storage-8303",
       "keyword": "small kitchen organization pantry storage",
@@ -167,6 +179,47 @@
       "pin_rendered": true,
       "site_built": true,
       "pin_image_rel": "pins/small-kitchen-organization-pantry-storage-8303.png"
+    },
+    {
+      "slug": "small-kitchen-organization-pantry-storage-4060",
+      "keyword": "small kitchen organization pantry storage",
+      "hook_title": "Top 5 Small Kitchen Organization Pantry Storage Picks for a Cleaner Setup",
+      "products": [
+        {
+          "asin": "B0FQ9W7DZ6",
+          "title": "TIMELESS PIECES 90\" Metal Kitchen Pantry Storage Cabinet with Doors ...",
+          "badge": "Top Pick",
+          "highlight": "Heavy Duty Storage Cabinet with 5 Adjustable Shelves, 1080LBS Steel Pantry Organizer for Kitchen, Bathroom & Garage, Dimensions 16\"D x 32\"W x ..."
+        },
+        {
+          "asin": "B0HTQ35L8N",
+          "title": "71\" Tall Wooden Pantry Storage Cabinet with Door Shelves & Drawer ...",
+          "badge": "Best Value",
+          "highlight": "Magnetic door closures keep contents neatly concealed and dust-free, seamlessly blending with existing kitchen cabinets. Versatile All-In-One ..."
+        },
+        {
+          "asin": "B0F2XXFMFB",
+          "title": "AMH 9-Inch Farmhouse Oak Lazy Susan Cabinet Organizer",
+          "badge": "Editor Choice",
+          "highlight": "Smooth rotating oak tray with walnut finish for dining tables, kitchen counters, pantries and cabinet storage."
+        },
+        {
+          "asin": "B0HTJ98221",
+          "title": "Farmhouse Kitchen Storage Cabinet with Microwave Stand, L-Shaped ...",
+          "badge": "Compact Design",
+          "highlight": "71\" TALL L-SHAPED CORNER CABINET: Designed to fit snugly into any 90° corner, this corner pantry cabinet maximizes unused corner space without leaving gaps..."
+        },
+        {
+          "asin": "B088H3V9WD",
+          "title": "SAIOOL Set of 5 Kitchen Canisters,Thick",
+          "badge": "Popular Choice",
+          "highlight": "Large Square Glass Jars with Airtight Lids 78 oz 3 Pack Wide Mouth | Flour sugar rice, Coffee storage, Pantry organization, Large capacity, Dry ..."
+        }
+      ],
+      "created_at": "2026-12-09T13:47:40.243862+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/small-kitchen-organization-pantry-storage-4060.png"
     }
   ]
 }
