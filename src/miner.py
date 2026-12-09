@@ -80,7 +80,7 @@ def fetch_amazon_suggestions(seed: str) -> list[str]:
 
 
 def clean_product_title(raw_title: str) -> str:
-    """Membersihkan embel-embel Amazon dan menghapus nominal harga."""
+    """Membersihkan embel-embel Amazon dan menghapus nominal harga statis."""
     title = re.sub(r"^Amazon\.com\s*:\s*", "", raw_title, flags=re.IGNORECASE)
     title = re.sub(r"\s*[-|:]\s*Amazon\.com.*$", "", title, flags=re.IGNORECASE)
     title = re.sub(
@@ -104,40 +104,41 @@ def clean_snippet_text(raw_snippet: str, keyword: str) -> str:
     return (text[:155] + "...") if len(text) > 155 else text
 
 
-def execute_cse_request(query_str: str, api_key: str, cx: str) -> tuple[list[dict], bool]:
-    endpoint = "https://www.googleapis.com/customsearch/v1"
-    params = {
-        "key": api_key,
-        "cx": cx,
+def execute_serper_request(query_str: str, api_key: str) -> tuple[list[dict], bool]:
+    endpoint = "https://google.serper.dev/search"
+    headers = {
+        "X-API-KEY": api_key,
+        "Content-Type": "application/json",
+    }
+    payload = {
         "q": query_str,
         "num": 10,
         "gl": "us",
         "hl": "en",
     }
-    resp = requests.get(endpoint, params=params, timeout=20)
+    resp = requests.post(endpoint, headers=headers, json=payload, timeout=20)
     if resp.status_code != 200:
-        print(f"[ERROR] Google CSE HTTP {resp.status_code}: {resp.text[:350]}")
+        print(f"[ERROR] Serper HTTP {resp.status_code}: {resp.text[:350]}")
         return [], False
 
     data = resp.json()
-    items = data.get("items", [])
-    print(f"[DEBUG] Kueri '{query_str}' -> {len(items)} hasil mentah")
+    items = data.get("organic", [])
+    print(f"[DEBUG] Kueri '{query_str}' -> {len(items)} hasil organik")
     return items, True
 
 
-def query_google_cse(
+def query_serper_asins(
     search_term: str,
     used_asins: set,
     api_key: str,
-    cx: str,
     max_items: int = 5,
 ) -> tuple[list[dict], bool]:
-    """Mengambil produk ber-ASIN valid melalui Google Custom Search JSON API."""
+    """Mengambil produk ber-ASIN valid melalui Serper Google Search API."""
     found = []
     seen_local = set()
 
     queries = [
-        f"site:amazon.com inurl:dp {search_term}",
+        f"site:amazon.com/dp/ {search_term}",
         f"site:amazon.com {search_term}",
     ]
 
@@ -146,7 +147,7 @@ def query_google_cse(
             if len(found) >= max_items:
                 break
 
-            items, ok = execute_cse_request(q_str, api_key, cx)
+            items, ok = execute_serper_request(q_str, api_key)
             if not ok:
                 return [], False
 
@@ -182,7 +183,7 @@ def query_google_cse(
         return found, True
 
     except Exception as exc:
-        print(f"[WARN] Exception Google CSE untuk '{search_term}': {exc}")
+        print(f"[WARN] Exception Serper untuk '{search_term}': {exc}")
         return [], True
 
 
@@ -198,11 +199,10 @@ def build_hook_title(keyword: str, count: int) -> str:
 
 
 def run_miner() -> None:
-    api_key = os.getenv("GOOGLE_CSE_API_KEY", "").strip()
-    cx = os.getenv("GOOGLE_CSE_CX", "").strip()
+    api_key = os.getenv("SERPER_API_KEY", "").strip()
 
-    if not api_key or not cx:
-        print("[ERROR] GOOGLE_CSE_API_KEY atau GOOGLE_CSE_CX kosong! Periksa GitHub Secrets dan daily_run.yml.")
+    if not api_key:
+        print("[ERROR] SERPER_API_KEY kosong! Pastikan sudah disimpan di GitHub Secrets dan daily_run.yml.")
         sys.exit(1)
 
     config = load_json(CONFIG_PATH, {})
@@ -250,11 +250,10 @@ def run_miner() -> None:
                 break
 
             needed = products_per_bridge - len(collected_products)
-            batch_items, can_continue = query_google_cse(
+            batch_items, can_continue = query_serper_asins(
                 search_term=term,
                 used_asins=used_asins_set,
                 api_key=api_key,
-                cx=cx,
                 max_items=needed,
             )
 
@@ -270,7 +269,7 @@ def run_miner() -> None:
             if batch_items and term != seed.lower():
                 chosen_keyword = term
 
-            time.sleep(random.uniform(1.2, 2.5))
+            time.sleep(random.uniform(1.0, 2.0))
 
         if len(collected_products) >= 3:
             slug = f"{slugify(chosen_keyword)}-{int(time.time()) % 10000}"
