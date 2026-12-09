@@ -64,12 +64,11 @@ jobs:
             echo '{"processed_keywords": [], "used_asins": [], "published_items": []}' > data/state.json
           fi
 
-      - name: 6. Layer 1 - Tambang Keyword & Ekstrak Kode ASIN (Zero-API)
+       - name: 6. Layer 1 - Tambang Keyword & Ekstrak Kode ASIN (Zero-API)
         env:
           BATCH_SIZE: ${{ github.event.inputs.batch_size || '8' }}
           OVERRIDE_NICHE: ${{ github.event.inputs.override_niche || '' }}
-          GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
-          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
         run: |
           python src/miner.py
 
