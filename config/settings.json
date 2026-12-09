@@ -1,0 +1,18 @@
+{
+  "seed_niches": [
+    "ergonomic home office desk accessories",
+    "minimalist espresso coffee bar setup",
+    "small kitchen organization pantry storage",
+    "ergonomic under desk footrest lumbar support",
+    "modern bedside table lamp warm lighting"
+  ],
+  "products_per_bridge": 5,
+  "pin_dimensions": {
+    "width": 1000,
+    "height": 1500
+  },
+  "request_delay_seconds": {
+    "min": 3.5,
+    "max": 7.5
+  }
+}
