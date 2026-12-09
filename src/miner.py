@@ -190,12 +190,15 @@ def query_serper_asins(
 def build_hook_title(keyword: str, count: int) -> str:
     clean_kw = keyword.title()
     templates = [
-        f"{count} Smart {clean_kw} Upgrades Worth Checking Out",
-        f"Top {count} {clean_kw} Picks for a Cleaner Setup",
-        f"{count} Practical {clean_kw} Ideas to Elevate Your Space",
-        f"Curated Guide: {count} Best {clean_kw} Finds",
+        f"{clean_kw}: {count} Smart Upgrades That Instantly Save Space",
+        f"Best {clean_kw} ({count} Functional Picks for a Cleaner Setup)",
+        f"{count} Genius {clean_kw} Ideas to Organize Your Space Fast",
+        f"{clean_kw} Guide: {count} Practical Finds Worth Buying",
+        f"Top {count} {clean_kw} Essentials for an Effortless Daily Setup",
     ]
-    return random.choice(templates)
+    title = random.choice(templates)
+    return title[:96].rsplit(" ", 1)[0] if len(title) > 96 else title
+
 
 
 def run_miner() -> None:
