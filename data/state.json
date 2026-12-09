@@ -1,6 +1,172 @@
 {
-  "processed_keywords": [],
-  "used_asins": [],
-  "published_items": [],
-  "queued_clusters": []
+  "processed_keywords": [
+    "small kitchen organization pantry storage",
+    "minimalist espresso coffee bar setup",
+    "ergonomic under desk footrest lumbar support"
+  ],
+  "used_asins": [
+    "B0HF12FG9W",
+    "B0HS9H72TH",
+    "B0H9J4YNZ3",
+    "B0HTHY6G5P",
+    "B0H6SD9317",
+    "B0FFMGN5V4",
+    "B0FP1CYWZP",
+    "B0GRTYK8R6",
+    "B0HPSDXVMT",
+    "B0HMZSKQRX",
+    "B0DSL9HW3Y",
+    "B0HTQ4FHKN",
+    "B0GQYW7TW1",
+    "B0HJH12DGY",
+    "B09QKW7V55"
+  ],
+  "published_items": [
+    {
+      "slug": "small-kitchen-organization-pantry-storage-8303",
+      "keyword": "small kitchen organization pantry storage",
+      "hook_title": "5 Practical Small Kitchen Organization Pantry Storage Ideas to Elevate Your Space",
+      "product_count": 5,
+      "published_at": "2026-12-09T12:11:45.446391+00:00"
+    },
+    {
+      "slug": "minimalist-espresso-coffee-bar-setup-8300",
+      "keyword": "minimalist espresso coffee bar setup",
+      "hook_title": "Curated Guide: 5 Best Minimalist Espresso Coffee Bar Setup Finds",
+      "product_count": 5,
+      "published_at": "2026-12-09T12:11:45.446391+00:00"
+    },
+    {
+      "slug": "ergonomic-under-desk-footrest-lumbar-support-8298",
+      "keyword": "ergonomic under desk footrest lumbar support",
+      "hook_title": "Curated Guide: 5 Best Ergonomic Under Desk Footrest Lumbar Support Finds",
+      "product_count": 5,
+      "published_at": "2026-12-09T12:11:45.446391+00:00"
+    }
+  ],
+  "queued_clusters": [
+    {
+      "slug": "ergonomic-under-desk-footrest-lumbar-support-8298",
+      "keyword": "ergonomic under desk footrest lumbar support",
+      "hook_title": "Curated Guide: 5 Best Ergonomic Under Desk Footrest Lumbar Support Finds",
+      "products": [
+        {
+          "asin": "B09QKW7V55",
+          "title": "Ergonomic foot support with massage rollers,reduces leg pressure, stable ...",
+          "badge": "Top Pick",
+          "highlight": "Ergonomic Under Desk Footrest: Large foot area surface measuring 15\" by 11\". Ideal for shorter people whose feet often dangle from their chairs."
+        },
+        {
+          "asin": "B0HS9H72TH",
+          "title": "HAPPYMONT Ergonomic Office Desk Chair with Footrest, Computer ...",
+          "badge": "Best Value",
+          "highlight": "Ergonomic Office Chair for Back Support: Our ergonomic office chair features a soft lumbar pillow for targeted support."
+        },
+        {
+          "asin": "B0H6SD9317",
+          "title": "Gaming Chair Gamer Game Ergonomic with Footstool Lumbar ...",
+          "badge": "Editor Choice",
+          "highlight": "The headrest and lumbar cushion adjust independently to fit heights from 120cm to 190cm. Whether you're locked into a gaming session or grinding through wo..."
+        },
+        {
+          "asin": "B0HF12FG9W",
+          "title": "Ergonomic Office Chair, Adjustable Armrests & Lumbar Support ...",
+          "badge": "Compact Design",
+          "highlight": "amseatec Big and Tall Office Chair with Footrest, Lumbar Support, Black | Ergonomic Leather High Back, Infinite Lock Reclining 90°-135°, 20 ..."
+        },
+        {
+          "asin": "B0GRTYK8R6",
+          "title": "FLEXISPOT ErgoX Premium Ergonomic Office Chair Black-FT",
+          "badge": "Popular Choice",
+          "highlight": "Adjustable Armrests, Dynamic Lumbar Support, Recline & Tilt Function, Mesh with Footrest, Home & Office Use."
+        }
+      ],
+      "created_at": "2026-12-09T12:11:38.841255+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/ergonomic-under-desk-footrest-lumbar-support-8298.png"
+    },
+    {
+      "slug": "minimalist-espresso-coffee-bar-setup-8300",
+      "keyword": "minimalist espresso coffee bar setup",
+      "hook_title": "Curated Guide: 5 Best Minimalist Espresso Coffee Bar Setup Finds",
+      "products": [
+        {
+          "asin": "B0FP1CYWZP",
+          "title": "HBN 20 Bar Espresso Machine with Milk Frother, Compact ...",
+          "badge": "Top Pick",
+          "highlight": "HBN 20 Bar Espresso Machine with Milk Frother, Compact Espresso Maker for Ground Coffee, Stainless Steel Coffee Machine with Steam Wand & 34oz Removable ....."
+        },
+        {
+          "asin": "B0HJH12DGY",
+          "title": "AMZCHEF 64mm Commercial Flat Burr Coffee Grinder for Espresso, ...",
+          "badge": "Best Value",
+          "highlight": "The video showcases the product in use.The video guides you through product setup.The video compares multiple products.The video shows the product being ....."
+        },
+        {
+          "asin": "B0FFMGN5V4",
+          "title": "Espresso Cups Set of 2, 4 OZ Espresso Shot Glasses with Wood Handle, Gray",
+          "badge": "Editor Choice",
+          "highlight": "Steviieden 4oz Espresso Cups Set of 2 are made of High Borosilicate Glass. This craftsmanship makes it cold and heat resistant, clear and smooth in surface..."
+        },
+        {
+          "asin": "B0HMZSKQRX",
+          "title": "Flat Burr Coffee Grinder, Coffee Beans Grinder with 17 Grind Settings ...",
+          "badge": "Compact Design",
+          "highlight": "17 Adjustable Grind Settings for Versatile Brewing: This Electric Burr Coffee Grinder is equipped with 17 precise grind settings, ranging from ..."
+        },
+        {
+          "asin": "B0HTHY6G5P",
+          "title": "Burr Coffee Grinder with 30 Grind Settings, Black",
+          "badge": "Popular Choice",
+          "highlight": "Amazon.com: Burr Coffee Grinder with 30 Grind Settings, Black | Stainless Steel Burrs, Precise Timer, Touchscreen, 1-12 Cups, Auto Shutoff, ..."
+        }
+      ],
+      "created_at": "2026-12-09T12:11:40.867264+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/minimalist-espresso-coffee-bar-setup-8300.png"
+    },
+    {
+      "slug": "small-kitchen-organization-pantry-storage-8303",
+      "keyword": "small kitchen organization pantry storage",
+      "hook_title": "5 Practical Small Kitchen Organization Pantry Storage Ideas to Elevate Your Space",
+      "products": [
+        {
+          "asin": "B0HTQ4FHKN",
+          "title": "Wood / Modern / Adjustable Shelves / Anti-tip Kit / Freestanding Food ...",
+          "badge": "Top Pick",
+          "highlight": "Crafted from durable pantry cabinet wood, this tall organizer brings the smart layout of kitchen storage cabinets into your bath. Store serums ..."
+        },
+        {
+          "asin": "B0HPSDXVMT",
+          "title": "STANI 67\"H Narrow Kitchen Pantry Cabinet with 4 Adjustable Shelves ...",
+          "badge": "Best Value",
+          "highlight": "FLEXIBLE 7-TIER STORAGE WITH ADJUSTABLE SHELVES: Features 4 adjustable interior shelves with step-indexed mounting slots alongside an open ..."
+        },
+        {
+          "asin": "B0GQYW7TW1",
+          "title": "W Storage Cabinet for Kitchen Pantry Organization (White, Single)",
+          "badge": "Editor Choice",
+          "highlight": "KITCHEN PANTRY STORAGE, MAXIMIZED: Make the most of vertical space: 67\" H x 28\" W x 15\" D pantry cabinet provides tall, closed storage to ..."
+        },
+        {
+          "asin": "B0DSL9HW3Y",
+          "title": "Vadidiya 12-Pack Plastic Pantry Organizing Bins",
+          "badge": "Compact Design",
+          "highlight": "Sorbus Sorbus Clear Pantry Organizer with Stackable Storage Bins, Open Front | Clear acrylic keeps contents visible and supports pantry ..."
+        },
+        {
+          "asin": "B0H9J4YNZ3",
+          "title": "RKPWDE 71.1\" Farmhouse Kitchen Pantry Cabinet, 41.3\" Wide ...",
+          "badge": "Popular Choice",
+          "highlight": "8 DOOR-MOUNTED SHELVES – Four shelves on each tall door keep spices, sauce bottles, snacks and jars visible and easy to reach, freeing the main ..."
+        }
+      ],
+      "created_at": "2026-12-09T12:11:43.465446+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/small-kitchen-organization-pantry-storage-8303.png"
+    }
+  ]
 }
