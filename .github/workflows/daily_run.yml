@@ -2,12 +2,9 @@ name: 4-Layer Amazon-Pinterest Flywheel
 
 on:
   schedule:
-    # Berjalan otomatis 2x sehari (03:23 UTC & 15:23 UTC / 10:23 WIB & 22:23 WIB)
-    # Menghasilkan 8-10 Pin per sesi (total 16-20 Fresh Pin/hari)
     - cron: '23 3 * * *'
     - cron: '23 15 * * *'
 
-  # Memungkinkan eksekusi manual kapan saja dari tab Actions di GitHub
   workflow_dispatch:
     inputs:
       batch_size:
@@ -21,12 +18,10 @@ on:
         default: ''
         type: string
 
-# Mencegah dua proses berjalan bersamaan dan merusak file data/state.json
 concurrency:
   group: flywheel-production-pipeline
   cancel-in-progress: false
 
-# Memberikan izin tulis agar bot dapat melakukan commit gambar, HTML, dan state.json
 permissions:
   contents: write
 
@@ -61,10 +56,10 @@ jobs:
         run: |
           mkdir -p data public/pins public/guides backgrounds
           if [ ! -f data/state.json ]; then
-            echo '{"processed_keywords": [], "used_asins": [], "published_items": []}' > data/state.json
+            echo '{"processed_keywords": [], "used_asins": [], "queued_clusters": [], "published_items": []}' > data/state.json
           fi
 
-       - name: 6. Layer 1 - Tambang Keyword & Ekstrak Kode ASIN (Zero-API)
+      - name: 6. Layer 1 - Tambang Keyword & Ekstrak Kode ASIN
         env:
           BATCH_SIZE: ${{ github.event.inputs.batch_size || '8' }}
           OVERRIDE_NICHE: ${{ github.event.inputs.override_niche || '' }}
