@@ -1,5 +1,7 @@
 import os
+import re
 import json
+import random
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
@@ -11,6 +13,12 @@ PUBLIC_DIR = "public"
 GUIDES_DIR = "public/guides"
 FEED_PATH = "public/feed.xml"
 INDEX_PATH = "public/index.html"
+
+STOPWORDS = {
+    "for", "and", "the", "with", "to", "in", "on", "of", "a", "an",
+    "best", "top", "ideas", "guide", "picks", "upgrades", "smart",
+    "practical", "essentials", "worth", "buying", "your", "space",
+}
 
 
 def load_json(path: str, default: dict) -> dict:
@@ -36,8 +44,124 @@ def to_rfc2822(iso_str: str) -> str:
     return format_datetime(dt)
 
 
-def build_rss_xml(published_items: list[dict], site_base_url: str, site_name: str) -> str:
-    """Menghasilkan RSS 2.0 XML yang kompatibel dengan Pinterest Business Auto-Publish."""
+def smart_truncate(text: str, max_len: int) -> str:
+    clean = re.sub(r"\s+", " ", text).strip()
+    if len(clean) <= max_len:
+        return clean
+    cut = clean[:max_len].rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:-/|")
+
+
+def shorten_product_label(raw_title: str) -> str:
+    """Merapikan nama produk agar enak dibaca di dalam deskripsi Pinterest."""
+    cleaned = re.sub(r"\s*[/|]\s*", " ", raw_title)
+    cleaned = re.sub(r"\([^)]*\)", "", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" -:|,")
+    return smart_truncate(cleaned, 36)
+
+
+def generate_pinterest_hashtags(keyword: str) -> str:
+    """Menghasilkan 4-5 hashtag SEO Pinterest yang relevan dan bebas spam."""
+    words = [
+        re.sub(r"[^a-zA-Z0-9]", "", w)
+        for w in keyword.lower().split()
+    ]
+    meaningful = [w for w in words if w and w not in STOPWORDS and len(w) > 2]
+    tags = []
+
+    def add_tag(word_list: list[str]) -> None:
+        if not word_list:
+            return
+        camel = "".join(w.capitalize() for w in word_list)
+        if 4 <= len(camel) <= 26:
+            tag = f"#{camel}"
+            if tag.lower() not in {t.lower() for t in tags}:
+                tags.append(tag)
+
+    # 1. Hashtag utama dari kata kunci (maksimal 3 kata pertama agar tidak kepanjangan)
+    add_tag(meaningful[:3])
+
+    # 2. Hashtag frasa akhir & frasa awal (long-tail)
+    if len(meaningful) >= 2:
+        add_tag(meaningful[-2:])
+        add_tag(meaningful[:2])
+
+    # 3. Hashtag kategori kontekstual berdasarkan niche
+    kw_set = set(words)
+    if kw_set & {"kitchen", "pantry", "spice", "sink", "fridge", "cabinet", "food"}:
+        add_tag(["Kitchen", "Organization"])
+        add_tag(["Home", "Organization"])
+    elif kw_set & {"desk", "office", "workspace", "monitor", "cable", "ergonomic", "laptop"}:
+        add_tag(["Desk", "Setup"])
+        add_tag(["Home", "Office"])
+    elif kw_set & {"closet", "bedroom", "bathroom", "laundry", "garage", "storage", "shelf"}:
+        add_tag(["Home", "Organization"])
+        add_tag(["Space", "Saving"])
+    else:
+        add_tag(["Home", "Finds"])
+        add_tag(["Smart", "Living"])
+
+    # 4. Hashtag komersial standar Pinterest
+    add_tag(["Amazon", "Finds"])
+
+    return " ".join(tags[:5])
+
+
+def optimize_seo_title(hook_title: str, keyword: str, count: int) -> str:
+    """Memastikan judul Pin front-loaded dengan kata kunci utama (maks 98 karakter)."""
+    kw_title = keyword.strip().title()
+    base = hook_title.strip()
+    if kw_title and kw_title.lower() not in base.lower()[:45]:
+        base = f"{kw_title}: {base}"
+    return smart_truncate(base, 98)
+
+
+def build_seo_description(
+    keyword: str,
+    product_count: int,
+    product_labels: list[str],
+) -> str:
+    """Merakit deskripsi SEO Pinterest (400-495 karakter) lengkap dengan entity & hashtag."""
+    kw_clean = keyword.strip().lower()
+    hashtags_str = generate_pinterest_hashtags(kw_clean)
+
+    openers = [
+        f"Looking for the best {kw_clean}? Compare {product_count} smart {kw_clean} picks designed to save space and upgrade your daily setup.",
+        f"Upgrade your space with {product_count} top-rated {kw_clean} ideas. Side-by-side comparison of practical, space-saving essentials.",
+        f"Organize smarter with these {product_count} curated {kw_clean} finds built for everyday convenience and clean aesthetics.",
+    ]
+    opener = random.Random(kw_clean).choice(openers)
+
+    feat_part = ""
+    valid_labels = [lbl for lbl in product_labels if len(lbl) >= 6][:3]
+    if valid_labels:
+        if len(valid_labels) >= 3:
+            feat_part = f" Featuring {valid_labels[0]}, {valid_labels[1]}, and {valid_labels[2]}."
+        elif len(valid_labels) == 2:
+            feat_part = f" Featuring {valid_labels[0]} and {valid_labels[1]}."
+        else:
+            feat_part = f" Featuring {valid_labels[0]}."
+
+    cta_and_tags = f" Tap to compare specs & layouts. Save this Pin for later! #ad {hashtags_str}"
+
+    # Pastikan total karakter aman di bawah 495 agar hashtag tidak terpotong Pinterest
+    budget_for_body = 492 - len(cta_and_tags)
+    body = f"{opener}{feat_part}"
+    if len(body) > budget_for_body:
+        body = opener
+    if len(body) > budget_for_body:
+        body = smart_truncate(opener, budget_for_body - 1) + "."
+
+    return f"{body}{cta_and_tags}"
+
+
+def build_rss_xml(
+    published_items: list[dict],
+    clusters_by_slug: dict[str, dict],
+    site_base_url: str,
+    site_name: str,
+) -> str:
+    """Menghasilkan RSS 2.0 XML yang dioptimalkan untuk Pinterest Business Auto-Publish."""
     now_rfc = format_datetime(datetime.now(timezone.utc))
     feed_url = f"{site_base_url}/feed.xml"
 
@@ -50,16 +174,23 @@ def build_rss_xml(published_items: list[dict], site_base_url: str, site_name: st
         pin_local_path = os.path.join(PUBLIC_DIR, "pins", f"{slug}.png")
         file_size = os.path.getsize(pin_local_path) if os.path.exists(pin_local_path) else 0
 
-        title_esc = escape(item["hook_title"][:100])
         keyword_clean = item.get("keyword", "").strip()
-        hashtag_kw = "#" + "".join(ch for ch in keyword_clean.title() if ch.isalnum())
+        product_count = int(item.get("product_count", 5))
 
-        raw_desc = (
-            f"{item['hook_title']}. Compare {item['product_count']} curated {keyword_clean} picks "
-            f"side-by-side to find the best fit for your setup. "
-            f"Save this guide for later reference! #ad #amazonfinds {hashtag_kw}"
-        )
-        desc_esc = escape(raw_desc[:790])
+        # Ambil nama produk dari item atau fallback ke queued_clusters
+        product_labels = item.get("product_labels", [])
+        if not product_labels and slug in clusters_by_slug:
+            product_labels = [
+                shorten_product_label(p.get("title", ""))
+                for p in clusters_by_slug[slug].get("products", [])
+                if p.get("title")
+            ]
+
+        seo_title = optimize_seo_title(item["hook_title"], keyword_clean, product_count)
+        seo_desc = build_seo_description(keyword_clean, product_count, product_labels)
+
+        title_esc = escape(seo_title)
+        desc_esc = escape(seo_desc)
         pub_date = to_rfc2822(item.get("published_at", ""))
 
         items_xml.append(f"""    <item>
@@ -122,6 +253,7 @@ def run_site_builder() -> None:
 
         slug = cluster["slug"]
         products_with_links = []
+        product_labels = []
         for prod in cluster.get("products", []):
             asin = prod["asin"]
             affiliate_url = f"https://www.amazon.com/dp/{asin}?tag={amazon_tag}"
@@ -132,6 +264,7 @@ def run_site_builder() -> None:
                 "highlight": prod.get("highlight", ""),
                 "affiliate_url": affiliate_url,
             })
+            product_labels.append(shorten_product_label(prod["title"]))
 
         html_out = bridge_tpl.render(
             hook_title=cluster["hook_title"],
@@ -156,6 +289,7 @@ def run_site_builder() -> None:
                 "keyword": cluster["keyword"],
                 "hook_title": cluster["hook_title"],
                 "product_count": len(products_with_links),
+                "product_labels": product_labels[:3],
                 "published_at": now_utc.isoformat(),
             })
             existing_slugs.add(slug)
@@ -177,9 +311,14 @@ def run_site_builder() -> None:
     with open(INDEX_PATH, "w", encoding="utf-8") as f:
         f.write(index_html)
 
+    clusters_by_slug = {
+        c["slug"]: c for c in state.get("queued_clusters", []) if "slug" in c
+    }
+
     # Render ulang RSS feed (public/feed.xml)
     rss_xml = build_rss_xml(
         published_items=state["published_items"],
+        clusters_by_slug=clusters_by_slug,
         site_base_url=site_base_url,
         site_name=site_name,
     )
@@ -192,4 +331,3 @@ def run_site_builder() -> None:
 
 if __name__ == "__main__":
     run_site_builder()
-
