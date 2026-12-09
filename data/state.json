@@ -1,32 +1,47 @@
 {
   "processed_keywords": [
     "small kitchen organization pantry storage",
-    "ergonomic under desk footrest lumbar support",
-    "minimalist espresso coffee bar setup"
+    "minimalist espresso coffee bar setup",
+    "ergonomic under desk footrest lumbar support"
   ],
   "used_asins": [
-    "B0HTJ98221",
-    "B0HTQ4FHKN",
-    "B0FQ9W7DZ6",
-    "B0DSL9HW3Y",
-    "B0H6SD9317",
-    "B09QKW7V55",
-    "B0HTQ35L8N",
-    "B0GQYW7TW1",
-    "B0HMZSKQRX",
+    "B0HTHY6G5P",
     "B0GRTYK8R6",
-    "B0HS9H72TH",
+    "B0F2XXFMFB",
+    "B0H7B2L4F9",
+    "B0GQYW7TW1",
     "B0FP1CYWZP",
     "B0H9J4YNZ3",
+    "B09QKW7V55",
+    "B0HFWRNDXJ",
+    "B0HTQ35L8N",
+    "B0HJH12DGY",
     "B0FFMGN5V4",
-    "B0HPSDXVMT",
-    "B0F2XXFMFB",
+    "B0DSL9HW3Y",
+    "B0HTJ98221",
     "B088H3V9WD",
     "B0HF12FG9W",
-    "B0HTHY6G5P",
-    "B0HJH12DGY"
+    "B0HPSDXVMT",
+    "B0HTQ4FHKN",
+    "B0HBPY3XD9",
+    "B0HMZSKQRX",
+    "B0HS9H72TH",
+    "B0H6SD9317",
+    "B0FQ9W7DZ6"
   ],
   "published_items": [
+    {
+      "slug": "minimalist-espresso-coffee-bar-setup-5162",
+      "keyword": "minimalist espresso coffee bar setup",
+      "hook_title": "Best Minimalist Espresso Coffee Bar Setup (3 Functional Picks for a Cleaner Setup)",
+      "product_count": 3,
+      "product_labels": [
+        "Coffee Mat 17\"x32\" - Vintage Coffee",
+        "SHARDOR Electric Burr Coffee",
+        "KAROMUS Checkered Dish Drying Mat"
+      ],
+      "published_at": "2026-12-09T14:06:07.430599+00:00"
+    },
     {
       "slug": "small-kitchen-organization-pantry-storage-4060",
       "keyword": "small kitchen organization pantry storage",
@@ -220,6 +235,35 @@
       "pin_rendered": true,
       "site_built": true,
       "pin_image_rel": "pins/small-kitchen-organization-pantry-storage-4060.png"
+    },
+    {
+      "slug": "minimalist-espresso-coffee-bar-setup-5162",
+      "keyword": "minimalist espresso coffee bar setup",
+      "hook_title": "Best Minimalist Espresso Coffee Bar Setup (3 Functional Picks for a Cleaner Setup)",
+      "products": [
+        {
+          "asin": "B0HFWRNDXJ",
+          "title": "Coffee Mat 17\"x32\" - Vintage Coffee Bean Drying Dish Mat Kitchen Counter",
+          "badge": "Top Pick",
+          "highlight": "Designed with ample room for countertop coffee essentials, including a coffee maker, espresso machine, grinder, mugs, coffee pods, sugar containers, and sy..."
+        },
+        {
+          "asin": "B0H7B2L4F9",
+          "title": "SHARDOR Electric Burr Coffee Grinder, 40 Grind Settings, Black",
+          "badge": "Best Value",
+          "highlight": "Offers 40 adjustable grind settings ranging from fine espresso to coarse French press, giving you complete control over your brew. minimal effort each morn..."
+        },
+        {
+          "asin": "B0HBPY3XD9",
+          "title": "KAROMUS Checkered Dish Drying Mat for Kitchen Counter, Beige 24\" x 16\"",
+          "badge": "Editor Choice",
+          "highlight": "Ideal for drying dishes, setting up your favorite coffee bar, or protecting counters in any space you want to keep clean and dry. Effortless ..."
+        }
+      ],
+      "created_at": "2026-12-09T14:06:02.812133+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/minimalist-espresso-coffee-bar-setup-5162.png"
     }
   ]
 }
