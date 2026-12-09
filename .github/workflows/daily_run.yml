@@ -68,6 +68,8 @@ jobs:
         env:
           BATCH_SIZE: ${{ github.event.inputs.batch_size || '8' }}
           OVERRIDE_NICHE: ${{ github.event.inputs.override_niche || '' }}
+          GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
+          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
         run: |
           python src/miner.py
 
