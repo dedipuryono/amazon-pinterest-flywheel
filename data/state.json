@@ -1,35 +1,117 @@
 {
   "processed_keywords": [
     "small kitchen organization pantry storage",
+    "ergonomic home office desk accessories",
+    "modern bedside table lamp warm lighting",
     "minimalist espresso coffee bar setup",
     "ergonomic under desk footrest lumbar support"
   ],
   "used_asins": [
-    "B0HTHY6G5P",
-    "B0GRTYK8R6",
-    "B0F2XXFMFB",
-    "B0H7B2L4F9",
-    "B0GQYW7TW1",
-    "B0FP1CYWZP",
-    "B0H9J4YNZ3",
-    "B09QKW7V55",
-    "B0HFWRNDXJ",
-    "B0HTQ35L8N",
+    "B0HTJDMGZT",
+    "B0HPSCJ5XD",
     "B0HJH12DGY",
-    "B0FFMGN5V4",
-    "B0DSL9HW3Y",
-    "B0HTJ98221",
-    "B088H3V9WD",
-    "B0HF12FG9W",
-    "B0HPSDXVMT",
-    "B0HTQ4FHKN",
-    "B0HBPY3XD9",
-    "B0HMZSKQRX",
+    "B0FP1CYWZP",
     "B0HS9H72TH",
+    "B0FHGWZKGB",
+    "B088H3V9WD",
+    "B0HP97T7YJ",
+    "B0GQYW7TW1",
+    "B0DHY5VDXL",
+    "B0HTQ4FHKN",
+    "B0HMZSKQRX",
+    "B0FQNNZGLQ",
+    "B0GRTYK8R6",
+    "B0H28XXP11",
+    "B0HGPZS3VZ",
+    "B0H6G461RX",
+    "B0HF12FG9W",
+    "B0F2XXFMFB",
+    "B0HPSDXVMT",
+    "B07QYYSDMP",
+    "B0HCRMKCCS",
+    "B0DSL9HW3Y",
+    "B0HFWL3HQJ",
+    "B0HFWRNDXJ",
+    "B0FFMGN5V4",
+    "B0HBPY3XD9",
+    "B0HJ4QVWZB",
+    "B0GH1YQTP7",
     "B0H6SD9317",
-    "B0FQ9W7DZ6"
+    "B0HBPQV1R3",
+    "B0HTQ8396F",
+    "B0HTHY6G5P",
+    "B09QKW7V55",
+    "B0H3GKS8H4",
+    "B0FQ9W7DZ6",
+    "B0GF9ZSSW1",
+    "B0FT7XGSGB",
+    "B0H7B2L4F9",
+    "B0F62YS64F",
+    "B0HTQ35L8N",
+    "B0H9J4YNZ3",
+    "B0HTJ98221"
   ],
   "published_items": [
+    {
+      "slug": "ergonomic-under-desk-footrest-lumbar-support-1810",
+      "keyword": "ergonomic under desk footrest lumbar support",
+      "hook_title": "Top 4 Ergonomic Under Desk Footrest Lumbar Support Essentials for an Effortless Daily Setup",
+      "product_count": 4,
+      "product_labels": [
+        "Office Chair with Foot",
+        "Plus Cross Legged Office Chair with",
+        "High Back Leather Executive Office"
+      ],
+      "published_at": "2026-12-10T05:50:13.921179+00:00"
+    },
+    {
+      "slug": "modern-bedside-table-lamp-warm-lighting-1807",
+      "keyword": "modern bedside table lamp warm lighting",
+      "hook_title": "Modern Bedside Table Lamp Warm Lighting Guide: 5 Practical Finds Worth Buying",
+      "product_count": 5,
+      "product_labels": [
+        "Dreamholder Touch Control USB Table",
+        "Talystia 16'' Small Table Lamp for",
+        "BOBOMOMO 27.25\" Modern Table Lamp"
+      ],
+      "published_at": "2026-12-10T05:50:13.921179+00:00"
+    },
+    {
+      "slug": "ergonomic-home-office-desk-accessories-1805",
+      "keyword": "ergonomic home office desk accessories",
+      "hook_title": "Ergonomic Home Office Desk Accessories: 5 Smart Upgrades That Instantly Save Space",
+      "product_count": 5,
+      "product_labels": [
+        "Desk Mat, Large Gaming Mouse Pad",
+        "Mid-Century Modern Home Office Desk",
+        "Ergonomic Office Chair Desk Chair"
+      ],
+      "published_at": "2026-12-10T05:50:13.921179+00:00"
+    },
+    {
+      "slug": "minimalist-espresso-coffee-bar-setup-1802",
+      "keyword": "minimalist espresso coffee bar setup",
+      "hook_title": "Top 3 Minimalist Espresso Coffee Bar Setup Essentials for an Effortless Daily Setup",
+      "product_count": 3,
+      "product_labels": [
+        "Good Days Start with Coffee Bar",
+        "Navy Blue Bar Decor Checkered Dish",
+        "Stone Coasters Set of 4 Ocean Blue"
+      ],
+      "published_at": "2026-12-10T05:50:13.921179+00:00"
+    },
+    {
+      "slug": "small-kitchen-organization-pantry-storage-1799",
+      "keyword": "small kitchen organization pantry storage",
+      "hook_title": "Best Small Kitchen Organization Pantry Storage (3 Functional Picks for a Cleaner Setup)",
+      "product_count": 3,
+      "product_labels": [
+        "71\" Tall Wooden Pantry Storage",
+        "Farmhouse Kitchen Storage Cabinet",
+        "TIMELESS PIECES 90\" Tall Kitchen"
+      ],
+      "published_at": "2026-12-10T05:50:13.921179+00:00"
+    },
     {
       "slug": "minimalist-espresso-coffee-bar-setup-5162",
       "keyword": "minimalist espresso coffee bar setup",
@@ -264,6 +346,181 @@
       "pin_rendered": true,
       "site_built": true,
       "pin_image_rel": "pins/minimalist-espresso-coffee-bar-setup-5162.png"
+    },
+    {
+      "slug": "small-kitchen-organization-pantry-storage-1799",
+      "keyword": "small kitchen organization pantry storage",
+      "hook_title": "Best Small Kitchen Organization Pantry Storage (3 Functional Picks for a Cleaner Setup)",
+      "products": [
+        {
+          "asin": "B0HTQ8396F",
+          "title": "71\" Tall Wooden Pantry Storage Cabinet with Door Shelves & Drawer ...",
+          "badge": "Top Pick",
+          "highlight": "71\" kitchen pantry storage cabinet features 6 built-in door shelves that create extra space for spice bottles, jars, and condiments at a glance ..."
+        },
+        {
+          "asin": "B0HTJDMGZT",
+          "title": "Farmhouse Kitchen Storage Cabinet with Microwave Stand, L-Shaped ...",
+          "badge": "Best Value",
+          "highlight": "71\" TALL L-SHAPED CORNER CABINET: Designed to fit snugly into any 90° corner, this corner pantry cabinet maximizes unused corner space without leaving gaps..."
+        },
+        {
+          "asin": "B0FQNNZGLQ",
+          "title": "TIMELESS PIECES 90\" Tall Kitchen Pantry Cabinet with Doors (2 Boxes)",
+          "badge": "Editor Choice",
+          "highlight": "90\" Tall Kitchen Pantry Cabinet with Doors (2 Boxes). Modern Freestanding Hutch Cupboard, Heavy Duty Adjustable Shelves. Organizer for Living ..."
+        }
+      ],
+      "created_at": "2026-12-10T05:49:59.931916+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/small-kitchen-organization-pantry-storage-1799.png"
+    },
+    {
+      "slug": "minimalist-espresso-coffee-bar-setup-1802",
+      "keyword": "minimalist espresso coffee bar setup",
+      "hook_title": "Top 3 Minimalist Espresso Coffee Bar Setup Essentials for an Effortless Daily Setup",
+      "products": [
+        {
+          "asin": "B0H3GKS8H4",
+          "title": "Good Days Start with Coffee Bar Mats for Countertop 18x12in, Coffee Mat",
+          "badge": "Top Pick",
+          "highlight": "Works as a large coffee bar mat for full station setups, a coffee maker slider for countertop protection, or a barista station mat in a home espresso setup..."
+        },
+        {
+          "asin": "B0HGPZS3VZ",
+          "title": "Navy Blue Bar Decor Checkered Dish Drying Mat, Non-Slip Espresso Pad ...",
+          "badge": "Best Value",
+          "highlight": "This checkered kitchen mat doubles as a drying mat for kitchen counter, catching drips from your coffee maker, espresso machine, tea kettle, teapot and mat..."
+        },
+        {
+          "asin": "B0FHGWZKGB",
+          "title": "Stone Coasters Set of 4 Ocean Blue, Absorbent Diatomaceous Earth ...",
+          "badge": "Editor Choice",
+          "highlight": "We started CALUVAR with a simple goal: create high-quality mats and coasters that protect countertops while elevating the look of coffee and bar setups."
+        }
+      ],
+      "created_at": "2026-12-10T05:50:02.275582+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/minimalist-espresso-coffee-bar-setup-1802.png"
+    },
+    {
+      "slug": "ergonomic-home-office-desk-accessories-1805",
+      "keyword": "ergonomic home office desk accessories",
+      "hook_title": "Ergonomic Home Office Desk Accessories: 5 Smart Upgrades That Instantly Save Space",
+      "products": [
+        {
+          "asin": "B0HBPQV1R3",
+          "title": "Desk Mat, Large Gaming Mouse Pad with Wrist Rest, 4in1 XXL Mousepad ...",
+          "badge": "Top Pick",
+          "highlight": "The expansion desk mat is large enough to accommodate keyboard, mouse,mobile phone, Coffee cup etc.Keep the table clean and tidy.This helps improve the gam..."
+        },
+        {
+          "asin": "B0HPSCJ5XD",
+          "title": "Mid-Century Modern Home Office Desk Chair, Ergonomic Executive ...",
+          "badge": "Best Value",
+          "highlight": "EXTRA WIDE & DEEP CLOUD SEAT: Say goodbye to cramped seating. Our 24\" wide x 19.5\" deep seat provides ample space to sit cross-legged or ..."
+        },
+        {
+          "asin": "B0HP97T7YJ",
+          "title": "Ergonomic Office Chair Desk Chair with Adjustable Lumbar Support ...",
+          "badge": "Editor Choice",
+          "highlight": "Adjustable Lumbar Support … designed to alleviate back pain, It features adjustable lumbar support to help maintain a natural sitting posture, ensuring com..."
+        },
+        {
+          "asin": "B07QYYSDMP",
+          "title": "YSAGi Non-Slip Leather Desk Pad Blotter, Waterproof Laptop ...",
+          "badge": "Compact Design",
+          "highlight": "Wide Surface Usage: Size of 31.5\" x 15.7\", large enough to accommodate your laptop, mouse, and keyboard.Surface can be used as a mouse pad, comfortable res..."
+        },
+        {
+          "asin": "B0GH1YQTP7",
+          "title": "Desktronic Ergonomic Office Chair — Adjustable Desk Chair with Lumbar ...",
+          "badge": "Popular Choice",
+          "highlight": "Adjustable Desk Chair with Lumbar Support, Wide Seat, Headrest, 9 Adjustable Settings, Breathable Mesh Back, Comfortable Home Office Chair"
+        }
+      ],
+      "created_at": "2026-12-10T05:50:05.172050+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/ergonomic-home-office-desk-accessories-1805.png"
+    },
+    {
+      "slug": "modern-bedside-table-lamp-warm-lighting-1807",
+      "keyword": "modern bedside table lamp warm lighting",
+      "hook_title": "Modern Bedside Table Lamp Warm Lighting Guide: 5 Practical Finds Worth Buying",
+      "products": [
+        {
+          "asin": "B0H6G461RX",
+          "title": "Dreamholder Touch Control USB Table Lamp with USB C/A & AC Outlet ...",
+          "badge": "Top Pick",
+          "highlight": "Perfect for low-light nightstand use, daily lighting, and bright reading mode-convenient for all, no more fumbling for switches in the dark!"
+        },
+        {
+          "asin": "B0HCRMKCCS",
+          "title": "Talystia 16'' Small Table Lamp for Bedside & Nightstand, White, Set of 2",
+          "badge": "Best Value",
+          "highlight": "Featuring a unique egg-shaped base with an ice crackle texture and a premium linen shade, this small lamp is a captivating accent piece. The ..."
+        },
+        {
+          "asin": "B0FT7XGSGB",
+          "title": "BOBOMOMO 27.25\" Modern Table Lamp Set of 2",
+          "badge": "Editor Choice",
+          "highlight": "Modern Table Lamp Set of 2, Light Grey Resin Table Lamps with Stone Look, High Living Room (Warm&Wooden) Warm Ambient Lighting, Bedside ..."
+        },
+        {
+          "asin": "B0DHY5VDXL",
+          "title": "SYLW Small Modern Bedside Table Lamp",
+          "badge": "Compact Design",
+          "highlight": "Small Modern Bedside Table Lamp, 7 x 7 x 13 Inch Farmhouse Table Lamps, Soft warm white glow for shelves and nightstands; a fun farmhouse ..."
+        },
+        {
+          "asin": "B0HJ4QVWZB",
+          "title": "Dual Light Standing Lamp, 2 LED Bulbs Included, Rotary Switch, Tall ...",
+          "badge": "Popular Choice",
+          "highlight": "Featuring decorative scalloped shades, this standing lamp delivers soft ambient lighting from the main globe, plus an adjustable gooseneck side ..."
+        }
+      ],
+      "created_at": "2026-12-10T05:50:07.719016+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/modern-bedside-table-lamp-warm-lighting-1807.png"
+    },
+    {
+      "slug": "ergonomic-under-desk-footrest-lumbar-support-1810",
+      "keyword": "ergonomic under desk footrest lumbar support",
+      "hook_title": "Top 4 Ergonomic Under Desk Footrest Lumbar Support Essentials for an Effortless Daily Setup",
+      "products": [
+        {
+          "asin": "B0H28XXP11",
+          "title": "Office Chair with Foot Rest,Ergonomic Criss Cross Desk Chair with Wheels",
+          "badge": "Top Pick",
+          "highlight": "Its ergonomic design includes a double-layer high rebound sponge cushion, a lumbar pillow for back support, and a hidden footrest for added ..."
+        },
+        {
+          "asin": "B0GF9ZSSW1",
+          "title": "Plus Cross Legged Office Chair with Footrest and Wheels, Black PU",
+          "badge": "Best Value",
+          "highlight": "Ergonomic design with targeted lumbar curve support fits your lower back, reducing muscle tension and fatigue even during long meditation ..."
+        },
+        {
+          "asin": "B0HFWL3HQJ",
+          "title": "High Back Leather Executive Office Chair with Foot Rest, 400lbs Heavy ...",
+          "badge": "Editor Choice",
+          "highlight": "Our executive office chair is equipped with inflatable lumbar support, Simply inflate or deflate the airbag to adjust lumbar firmness and get ..."
+        },
+        {
+          "asin": "B0F62YS64F",
+          "title": "CLATINA Cloth Fabric Ergonomic Office Chair with Adjustable",
+          "badge": "Compact Design",
+          "highlight": "Buy CLATINA Cloth Fabric Ergonomic Office Chair with Adjustable Depth Seat Height 2D Head 3D Arm Rest and Lumbar Support, Swivel Executive ..."
+        }
+      ],
+      "created_at": "2026-12-10T05:50:10.641245+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/ergonomic-under-desk-footrest-lumbar-support-1810.png"
     }
   ]
 }
