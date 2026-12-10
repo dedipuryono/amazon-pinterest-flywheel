@@ -1,57 +1,93 @@
 {
   "processed_keywords": [
-    "small kitchen organization pantry storage",
     "ergonomic home office desk accessories",
-    "modern bedside table lamp warm lighting",
+    "ergonomic under desk footrest lumbar support",
     "minimalist espresso coffee bar setup",
-    "ergonomic under desk footrest lumbar support"
+    "small kitchen organization pantry storage",
+    "modern bedside table lamp warm lighting"
   ],
   "used_asins": [
-    "B0HTJDMGZT",
-    "B0HPSCJ5XD",
-    "B0HJH12DGY",
-    "B0FP1CYWZP",
-    "B0HS9H72TH",
-    "B0FHGWZKGB",
-    "B088H3V9WD",
-    "B0HP97T7YJ",
-    "B0GQYW7TW1",
-    "B0DHY5VDXL",
-    "B0HTQ4FHKN",
-    "B0HMZSKQRX",
-    "B0FQNNZGLQ",
-    "B0GRTYK8R6",
-    "B0H28XXP11",
-    "B0HGPZS3VZ",
-    "B0H6G461RX",
-    "B0HF12FG9W",
-    "B0F2XXFMFB",
-    "B0HPSDXVMT",
-    "B07QYYSDMP",
-    "B0HCRMKCCS",
-    "B0DSL9HW3Y",
-    "B0HFWL3HQJ",
-    "B0HFWRNDXJ",
     "B0FFMGN5V4",
-    "B0HBPY3XD9",
-    "B0HJ4QVWZB",
-    "B0GH1YQTP7",
-    "B0H6SD9317",
-    "B0HBPQV1R3",
-    "B0HTQ8396F",
-    "B0HTHY6G5P",
-    "B09QKW7V55",
-    "B0H3GKS8H4",
+    "B0HCRKQBY6",
+    "B0GQYW7TW1",
     "B0FQ9W7DZ6",
-    "B0GF9ZSSW1",
+    "B0HJH12DGY",
+    "B0FLXWQ2RX",
+    "B0H3GKS8H4",
+    "B0BDLR1JYP",
+    "B0DR6X9YNP",
+    "B0FHGWZKGB",
+    "B0HPSCJ5XD",
+    "B0HMZSKQRX",
+    "B0DSL9HW3Y",
+    "B0HKH1Y5K4",
+    "B0DHY5VDXL",
+    "B0HFWRNDXJ",
+    "B0HBPQV1R3",
+    "B0HCLQ7YVN",
+    "B0H6G461RX",
+    "B0H6SD9317",
+    "B0H7WSZL6J",
     "B0FT7XGSGB",
-    "B0H7B2L4F9",
+    "B0HTJDMGZT",
+    "B07QYYSDMP",
+    "B0HTJ98221",
+    "B0FP1CYWZP",
+    "B0HF12FG9W",
+    "B0HCNLGQVX",
+    "B0HGPZS3VZ",
+    "B0HTHY6G5P",
+    "B0HP97T7YJ",
+    "B0DMW7M54S",
+    "B0HBPY3XD9",
+    "B09QKW7V55",
+    "B0HS9H72TH",
+    "B0HJ4QVWZB",
+    "B0HFWL3HQJ",
+    "B0HPSDXVMT",
+    "B0GRTYK8R6",
+    "B0FQNNZGLQ",
+    "B088H3V9WD",
+    "B0HTQ8396F",
     "B0F62YS64F",
+    "B0HCRMKCCS",
+    "B0FXL4B7ZR",
+    "B0H7B2L4F9",
+    "B07D2J5NZ9",
+    "B0GH1YQTP7",
+    "B0H28XXP11",
+    "B0HTQ4FHKN",
+    "B0D5Y1BM6T",
     "B0HTQ35L8N",
+    "B0F2XXFMFB",
     "B0H9J4YNZ3",
-    "B0HTJ98221"
+    "B0GF9ZSSW1"
   ],
   "published_items": [
+    {
+      "slug": "modern-bedside-table-lamp-warm-lighting-7583",
+      "keyword": "modern bedside table lamp warm lighting",
+      "hook_title": "Top 5 Modern Bedside Table Lamp Warm Lighting Essentials for an Effortless Daily Setup",
+      "product_count": 5,
+      "product_labels": [
+        "OYEARS 19\" Table Lamps Set of 2",
+        "Asnwnyd Mid Century Modern Globe",
+        "Small Modern Ceramics Bedside Table"
+      ],
+      "published_at": "2026-12-10T18:33:08.699481+00:00"
+    },
+    {
+      "slug": "minimalist-espresso-coffee-bar-setup-7573",
+      "keyword": "minimalist espresso coffee bar setup",
+      "hook_title": "Minimalist Espresso Coffee Bar Setup: 3 Smart Upgrades That Instantly Save Space",
+      "product_count": 3,
+      "product_labels": [
+        "Rnivvi Coffee Mat, 12\" x 19\" Cute",
+        "Compact Coffee Bar Cabinet, Rustic",
+        "5 Tier Coffee Bar Station, Kitchen"
+      ],
+      "published_at": "2026-12-10T18:33:08.699481+00:00"
+    },
     {
       "slug": "ergonomic-under-desk-footrest-lumbar-support-1810",
       "keyword": "ergonomic under desk footrest lumbar support",
@@ -521,6 +557,76 @@
       "pin_rendered": true,
       "site_built": true,
       "pin_image_rel": "pins/ergonomic-under-desk-footrest-lumbar-support-1810.png"
+    },
+    {
+      "slug": "minimalist-espresso-coffee-bar-setup-7573",
+      "keyword": "minimalist espresso coffee bar setup",
+      "hook_title": "Minimalist Espresso Coffee Bar Setup: 3 Smart Upgrades That Instantly Save Space",
+      "products": [
+        {
+          "asin": "B0BDLR1JYP",
+          "title": "Rnivvi Coffee Mat, 12\" x 19\" Cute Minimalism Design Coffee Bar ...",
+          "badge": "Top Pick",
+          "highlight": "Personalized Coffee Mat: Coffee bar mat with unique design, elegant yet simplistic, goes well with any style of tables and coffee corners. · Super Absorben..."
+        },
+        {
+          "asin": "B0DMW7M54S",
+          "title": "Compact Coffee Bar Cabinet, Rustic Brown & Black | Power Outlet ...",
+          "badge": "Best Value",
+          "highlight": "Wood; Elegant Coffee Bar Station for Modern Living: This compact coffee bar cabinet is designed to bring elegance and functionality to any small space."
+        },
+        {
+          "asin": "B0D5Y1BM6T",
+          "title": "5 Tier Coffee Bar Station, Kitchen Stand with 4 S-Shaped Hooks ...",
+          "badge": "Editor Choice",
+          "highlight": "【Easy Assembly】- The coffee station comes with detailed step-by-step installation instructions, necessary tools, and parts, and all components are labeled ..."
+        }
+      ],
+      "created_at": "2026-12-10T18:32:53.822872+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/minimalist-espresso-coffee-bar-setup-7573.png"
+    },
+    {
+      "slug": "modern-bedside-table-lamp-warm-lighting-7583",
+      "keyword": "modern bedside table lamp warm lighting",
+      "hook_title": "Top 5 Modern Bedside Table Lamp Warm Lighting Essentials for an Effortless Daily Setup",
+      "products": [
+        {
+          "asin": "B0FLXWQ2RX",
+          "title": "OYEARS 19\" Table Lamps Set of 2, Bedside Lamps for Living Room, ...",
+          "badge": "Top Pick",
+          "highlight": "This boho lamps for bedrooms stand is a flat egg shape with a hollow middle, the upper part of cotton and linen is entangled, and the lower part is smooth ..."
+        },
+        {
+          "asin": "B0HCLQ7YVN",
+          "title": "Asnwnyd Mid Century Modern Globe Table Lamp Set of 2, Black,15.3'' high",
+          "badge": "Best Value",
+          "highlight": "【Simple Design】 The modern table lamp is simple in design and consists of a metal base with black finish holding a milk-white glass globe ..."
+        },
+        {
+          "asin": "B0DR6X9YNP",
+          "title": "Small Modern Ceramics Bedside Table Lamp, 4 x 4 x 8 Inch White ...",
+          "badge": "Editor Choice",
+          "highlight": "Lamp size: The whole lamp is 8 inches high and 4 inches wide · Base material: high quality white transparent ceramic and electroplated gold base assembly a..."
+        },
+        {
+          "asin": "B0HCRKQBY6",
+          "title": "Talystia 16'' Small Table Lamp for Bedside & Nightstand, Coffee, Set of 2",
+          "badge": "Compact Design",
+          "highlight": "The ceramic craftsmanship brings a unique tactile experience, while the warm glow it emits makes your bedroom or living room feel incredibly ..."
+        },
+        {
+          "asin": "B07D2J5NZ9",
+          "title": "Allocacoc Heng Balance lamp Modern Magnetic Floating Switch ...",
+          "badge": "Popular Choice",
+          "highlight": "INNOVATIVE MAGNETIC BALANCE LAMP: This beautiful lamp from Allocacoc is designed with a unique magnetic sphere switch. Use it as a calming nightlight for ...."
+        }
+      ],
+      "created_at": "2026-12-10T18:33:03.871103+00:00",
+      "pin_rendered": true,
+      "site_built": true,
+      "pin_image_rel": "pins/modern-bedside-table-lamp-warm-lighting-7583.png"
     }
   ]
 }
